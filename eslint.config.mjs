@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Figma Make export, kept for reference only:
+    "yel/**",
   ]),
 ]);
 

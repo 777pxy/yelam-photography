@@ -2,19 +2,45 @@
 
 :root {
   --background: #fafaf8;
-  --foreground: #fafaf8;
+  --foreground: #101510;
   --text: #002800;
+  --accent: #e23a3a;
+  --footer-background: #6d6559;
+  --footer-text: #f1eee4;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-text: var(--text);
-  --font-sans: var(--font-montserrat);
+  --color-accent: var(--accent);
+  --color-footer-background: var(--footer-background);
+  --color-footer-text: var(--footer-text);
+  --font-sans: var(--font-montserrat), sans-serif;
+  --font-serif: Georgia, serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+@layer base {
+  html {
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
